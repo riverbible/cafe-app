@@ -11,7 +11,7 @@ function App() {
   return (
     <>
       <Header />
-      <main>
+      <main className='content'>
         <Routes>
           <Route path='/' element={<MenuPage/>} />
           <Route path='/menu/:id' element={<DetailPage/>} />

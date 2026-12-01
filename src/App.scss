@@ -115,6 +115,11 @@
   gap: 6px;
   margin: 0 0 16px;
   overflow-x: auto;
+  scrollbar-width: none; // Firefox에서 스크롤바 숨김
+
+  &::-webkit-scrollbar {
+    display: none; // Chrome, Safari, Edge에서 스크롤바 숨김
+  }
 }
 
 .tab {

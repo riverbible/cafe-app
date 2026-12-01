@@ -1,9 +1,17 @@
 import React from 'react'
-import { Link, useLocation } from 'react-router'
+import { Link, Navigate, useLocation } from 'react-router'
 
 const DonePage = () => {
   const location = useLocation();
-  const {count,total}=location.state
+  const order = location.state
+  
+  if (!order) {
+    return (
+      <Navigate to={'/'} replace />
+    )
+  }
+  
+  const { count, total } = location.state
 
   return (
     <section className='done'>
@@ -14,7 +22,7 @@ const DonePage = () => {
       </p>
       <p className="done-text">
         음료가 준비되면 불러드릴께요.
-        <br/>
+        <br />
         잠시만 기다려주세요.
       </p>
       <Link to='/' className='btn'>처음으로 </Link>

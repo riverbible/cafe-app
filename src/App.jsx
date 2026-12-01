@@ -1,11 +1,12 @@
 import './App.scss'
-import { Routes, Route } from 'react-router'
+import { Routes, Route, Navigate } from 'react-router'
 import Header from './components/Header'
 import MenuPage from './pages/MenuPage'
 import DetailPage from './pages/DetailPage'
 import CartPage from './pages/CartPage'
 import DonePage from './pages/DonePage'
 import NotFound from './pages/NotFound'
+import Layout from './components/Layout'
 import { useState } from 'react'
 
 function App() {
@@ -32,7 +33,18 @@ function App() {
 
   return (
     <>
-      <Header cartCount={cartCount} />
+      <Routes>
+        <Route element={<Layout cartCount={cartCount} />}>
+          <Route path='/' element={<MenuPage />} />
+          <Route path='/menu/:id' element={<DetailPage onAdd={addCart} />} />
+          <Route path='/cart' element={<CartPage cart={cart} onClear={clearCart} />} />
+          <Route path='/done' element={<DonePage />} />
+          <Route path='*' element={<NotFound />} />
+          <Route path='/home' element={<Navigate to={'/'} replace />} />
+        </Route>
+      </Routes>
+
+      {/* <Header cartCount={cartCount} />
       <main className='content'>
         <Routes>
           <Route path='/' element={<MenuPage />} />
@@ -41,7 +53,7 @@ function App() {
           <Route path='/done' element={<DonePage />} />
           <Route path='*' element={<NotFound />} />
         </Routes>
-      </main>
+      </main> */}
     </>
   )
 }

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link, NavLink } from 'react-router'
 
-const Header = () => {
+const Header = ({ cartCount }) => {
   return (
     <header>
       <h1><Link to={'/'}>☕오늘의 카페</Link></h1>
@@ -9,7 +9,7 @@ const Header = () => {
         <NavLink to={'/'} end>메뉴</NavLink>
         <NavLink to={'/cart'}>장바구니
           <span className="badge">
-            1
+            {cartCount}
           </span>
         </NavLink>
       </nav>

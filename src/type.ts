@@ -11,3 +11,7 @@ export type Menu = {
   color: string,
   desc: string
 }
+
+export type CartItem = Menu & { count: number }
+
+export type OrderInfo={count:number, total:number}

@@ -1,8 +1,10 @@
+import type { Menu, Tab } from "../type";
+
 // 카테고리 탭에 보여 줄 이름 ("전체"는 모든 메뉴)
-export const categories = ["전체", "커피", "차·라테", "에이드·스무디", "파르페", "아이스크림"];
+export const categories: Tab[] = ["전체", "커피", "차·라테", "에이드·스무디", "파르페", "아이스크림"];
 
 // category는 위 categories 중 하나예요
-export const menus = [
+export const menus: Menu[] = [
   // 참고 코드에 있던 대표 메뉴 5종
   { id: 1, name: "아이스티", category: "차·라테", price: 3500, emoji: "🧊", color: "#E0F2FE", desc: "얼음 동동 띄워 더 시원하고 달콤한 복숭아 아이스티예요." },
   { id: 2, name: "아이스 아메리카노", category: "커피", price: 4000, emoji: "☕", color: "#F1F5F9", desc: "진한 에스프레소에 얼음과 시원한 물을 더한 인기 메뉴예요." },

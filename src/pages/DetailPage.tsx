@@ -1,8 +1,13 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router'
 import { menus } from '../data/menu';
+import type { Menu } from '../type';
 
-const DetailPage = ({ onAdd }) => {
+type DetailPageProps={
+  onAdd:(menu:Menu,count:number)=>void
+}
+
+const DetailPage = ({ onAdd }:DetailPageProps) => {
   const { id } = useParams();
   const [count, setCount] = useState(1)
   const navigate = useNavigate()
@@ -25,7 +30,7 @@ const DetailPage = ({ onAdd }) => {
   return (
     <div>
       <p className="back">
-        <Link to={-1}>메뉴로 돌아가기</Link>
+        <Link to={"/"}>메뉴로 돌아가기</Link>
       </p>
       <section className='detail'>
         <p className="image" style={{ backgroundColor: menu.color }}>

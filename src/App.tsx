@@ -25,6 +25,16 @@ function App() {
 
   const cartCount = cart.reduce((sum, item) => sum + item.count, 0)
 
+  const changeCount = (id: number, delta: 1 | -1) => {
+    setCart(
+      cart.map((item) => item.id == id ? { ...item, count: item.count + delta } : item)
+    )
+  }
+
+  const removeFromCart = (id: number) => {
+    setCart(cart.filter((item) => item.id != id))
+  }
+
   const clearCart = () => {
     setCart([])
   }
@@ -37,7 +47,10 @@ function App() {
 
           <Route path='/' element={<MenuPage />} />
           <Route path='/menu/:id' element={<DetailPage onAdd={addToCart} />} />
-          <Route path='/cart' element={<CartPage cart={cart} onClear={clearCart} />} />
+          <Route path='/cart' element={<CartPage cart={cart}
+            onChangeCount={changeCount}
+            onRemove={removeFromCart}
+            onClear={clearCart} />} />
           <Route path='/done' element={<DonePage />} />
           <Route path='*' element={<NotFound />} />
           <Route path='/home' element={<Navigate to="/" replace />} />
